@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerVault - Premium Nike & Jordan Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #000000;
+            --secondary: #dc2626;
+            --accent: #fb923c;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.02em;
+        }
+        
+        .logo::before {
+            content: '👟';
+            font-size: 1.2em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .cart-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: white;
+            color: var(--secondary);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #000000 0%, #1c1c1c 100%);
+            color: white;
+            padding: 120px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(220, 38, 38, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(251, 146, 60, 0.2) 0%, transparent 50%);
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5em, 6vw, 5em);
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 18px 45px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.5);
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 12px 28px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Products Section */
+        .products-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            z-index: 10;
+            text-transform: uppercase;
+        }
+        
+        .product-badge.exclusive {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        }
+        
+        .product-badge.new {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e5e5e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1) rotate(2deg);
+        }
+        
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-brand {
+            font-size: 0.85em;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        
+        .product-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .product-colorway {
+            font-size: 0.95em;
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: var(--accent);
+            font-size: 0.9em;
+        }
+        
+        .rating-count {
+            color: var(--gray);
+            font-size: 0.85em;
+            margin-left: 5px;
+        }
+        
+        .product-specs {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        
+        .product-specs ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .product-specs li {
+            padding: 5px 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .product-specs li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .spec-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .product-price {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        
+        .product-price small {
+            font-size: 0.5em;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--primary), #3f3f3f);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .add-to-cart:active {
+            transform: scale(0.98);
+        }
+        
+        /* Size Selector */
+        .size-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .size-btn {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .size-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 40px 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            nav .container {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .products-section {
+                padding: 0 20px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">SneakerVault</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#jordan">Jordan</a>
+                <a href="#nike">Nike</a>
+                <a href="#contact">Contact</a>
+                <a href="#cart" class="cart-btn">
+                    🛒 Cart
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">Exclusive Collection</div>
+            <h1>Premium <span class="highlight">Sneakers</span><br>That Define Style</h1>
+            <p>Discover the latest Nike and Jordan releases. Limited editions, iconic classics, and everything in between.</p>
+            <a href="#products" class="hero-btn">Shop Collection</a>
+        </div>
+    </section>
+    
+    <div class="category-filter">
+        <button class="category-btn active">All Sneakers</button>
+        <button class="category-btn">Jordan</button>
+        <button class="category-btn">Nike</button>
+        <button class="category-btn">Running</button>
+        <button class="category-btn">Basketball</button>
+        <button class="category-btn">Lifestyle</button>
+    </div>
+    
+    <section class="products-section" id="products">
+        <h2 class="section-title">Featured Drops</h2>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <span class="product-badge">Limited</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Air Jordan 1 Retro High">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Air Jordan</div>
+                    <h3 class="product-name">Air Jordan 1 Retro High</h3>
+                    <div class="product-colorway">"Bred Toe" Colorway</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(1,247)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Premium leather</li>
+                            <li>Sole: Nike Air cushioning</li>
+                            <li>Collar: Padded high-top</li>
+                            <li>Style: 555088-610</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$189<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <span class="product-badge exclusive">Exclusive</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800&q=80" alt="Air Jordan 4 Retro">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Air Jordan</div>
+                    <h3 class="product-name">Air Jordan 4 Retro</h3>
+                    <div class="product-colorway">"Military Black"</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(892)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Nubuck & mesh</li>
+                            <li>Sole: Visible Air unit</li>
+                            <li>Support: TPU wing eyelets</li>
+                            <li>Style: 308497-093</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$215<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <span class="product-badge new">New</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&q=80" alt="Nike Air Max 270">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Nike</div>
+                    <h3 class="product-name">Nike Air Max 270</h3>
+                    <div class="product-colorway">"Triple Black"</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(756)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Mesh & synthetic</li>
+                            <li>Sole: Large-volume Max Air</li>
+                            <li>Design: 270° visibility</li>
+                            <li>Style: AH8050-005</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$160<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80" alt="Nike Dunk Low">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Nike</div>
+                    <h3 class="product-name">Nike Dunk Low Retro</h3>
+                    <div class="product-colorway">"Panda" Black/White</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(1,543)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Leather upper</li>
+                            <li>Sole: Rubber outsole</li>
+                            <li>Collar: Low-cut profile</li>
+                            <li>Style: DD1391-100</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$125<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="product-card">
+                <span class="product-badge">Limited</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800&q=80" alt="Air Jordan 11 Retro">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Air Jordan</div>
+                    <h3 class="product-name">Air Jordan 11 Retro</h3>
+                    <div class="product-colorway">"Bred" 2019</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(2,104)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Patent leather</li>
+                            <li>Sole: Carbon fiber plate</li>
+                            <li>Cushion: Full-length Air</li>
+                            <li>Style: 378037-061</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$235<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800&q=80" alt="Nike Air Force 1">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Nike</div>
+                    <h3 class="product-name">Nike Air Force 1 '07</h3>
+                    <div class="product-colorway">"Triple White"</div>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(3,287)</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-title">Specifications:</div>
+                        <ul>
+                            <li>Material: Full-grain leather</li>
+                            <li>Sole: Nike Air cushioning</li>
+                            <li>Design: Classic low-top</li>
+                            <li>Style: 315122-111</li>
+                        </ul>
+                    </div>
+                    <div class="size-options">
+                        <div class="size-btn">8</div>
+                        <div class="size-btn">8.5</div>
+                        <div class="size-btn">9</div>
+                        <div class="size-btn">9.5</div>
+                        <div class="size-btn">10</div>
+                        <div class="size-btn">10.5</div>
+                        <div class="size-btn">11</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$110<small>/pair</small></div>
+                        <button class="add-to-cart">+ Add</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 7 -->
+            <div class="product-card">
+                <span class="product-badge exclusive">Exclusive</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=800&q=80" alt="Air Jordan 3 Retro">
+                </div
